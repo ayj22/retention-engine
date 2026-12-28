@@ -1,10 +1,10 @@
-# Retention Engine
+# Customer Retention Engine
 
 **Who should get a reminder, who should get a discount, and who is better left alone?**
 
 A personal project on generated data. It uses no employer's data or code.
 
-![Retention Engine: the decision page](docs/overview.png)
+![Customer Retention Engine: the decision page](docs/overview.png)
 
 ## Who it is for
 
@@ -28,7 +28,7 @@ flowchart LR
 4. **Look up a customer** shows the expected margin of each action for one person.
 5. Record your decision on the **Decide** tab, then download the contact list.
 
-![Retention Engine: the data behind it](docs/detail.png)
+![Customer Retention Engine: the data behind it](docs/detail.png)
 
 ## The decision page
 

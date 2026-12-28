@@ -6,7 +6,7 @@ import pandas as pd
 
 from agent.common import DataError, require
 
-NAME = "Retention Engine"
+NAME = "Customer Retention Engine"
 ACTIONS = ("none", "reminder", "discount")
 COLUMNS = ("customer_id", "weeks_since_order", "orders_12m", "avg_order", "email_engagement", "action", "bought")
 MARGIN, DISCOUNT, SEND_COST = 0.45, 0.15, 0.5

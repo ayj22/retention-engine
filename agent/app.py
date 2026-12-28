@@ -15,7 +15,7 @@ from agent.common import DataError  # noqa: E402
 
 st.set_page_config(page_title=core.NAME, page_icon="🎯", layout="wide")
 ui.load_env()
-look.hero("Retention Engine", "Decide who hears from you this week, and who is better left alone.")
+look.hero("Customer Retention Engine", "Decide who hears from you this week, and who is better left alone.")
 frame = ui.data(st.cache_data(core.generate))
 cap = st.sidebar.slider("Most customers to contact", 0, 100, 40, step=5, format="%d%%") / 100
 try:
