@@ -4,7 +4,7 @@
 
 A personal project on generated data. It uses no employer's data or code.
 
-![Retention Engine: main screen](docs/overview.png)
+![Retention Engine: the decision page](docs/overview.png)
 
 ## Who it is for
 
@@ -26,9 +26,21 @@ flowchart LR
 2. **Who gets what** shows the usual action by time since last order and email engagement.
 3. **Against simpler rules** compares the plan with contacting nobody and with discounting the likeliest to leave.
 4. **Look up a customer** shows the expected margin of each action for one person.
-5. Approve or reject, then download the contact list.
+5. Record your decision on the **Decide** tab, then download the contact list.
 
-![Retention Engine: more of the screen](docs/detail.png)
+![Retention Engine: the data behind it](docs/detail.png)
+
+## The decision page
+
+One page answers who to contact and with what. It shows:
+
+- the suggestion, its likely range, the strongest reason not to follow it, and what would change the answer
+- every choice against changing nothing, tried on the same 2,000 possible futures, including any choice a rule blocks and what that rule costs
+- each input with its source and strength. Move a slider, or enter a test result, and the page recalculates
+- which test is worth its cost before you commit
+- your decision, kept with its forecast, so you can enter the real result later and see how good the forecasts are
+
+The lift from reminders and discounts is measured on held-out customers of the random past campaign. Costs and other inputs marked **Weak** are starting assumptions in `decision.py`. Replace them with yours before using a result.
 
 ## Results
 
@@ -86,7 +98,9 @@ Upload a CSV in the sidebar.
 |---|---|
 | `agent/core.py` | The method, the data generator and the evaluation |
 | `agent/app.py` | The screen |
-| `agent/common.py` | Data checks, decision log, brief and its number check |
+| `agent/decision.py` | The choices, inputs, rules and assumed costs of this decision |
+| `agent/decide.py`, `agent/board.py` | The decision engine and the page that draws it |
+| `agent/common.py` | Data checks, brief and its number check |
 | `agent/llm.py` | OpenAI API client |
 | `tests/` | Method, input and app tests |
 
@@ -95,4 +109,5 @@ Upload a CSV in the sidebar.
 - It needs a past campaign with random assignment. Without one the effects cannot be trusted.
 - It covers one purchase window, not lifetime value or customers learning to wait for discounts.
 - The written brief is checked so that every number appears in the computed facts. The check cannot tell whether a correct number sits in the right sentence.
-- The decision log is a local file with no sign-in. Nothing is sent to any other system.
+- Decisions are kept in a local file with no sign-in. On the hosted copy they stay in your own visit. Nothing is sent to any other system.
+- A forecast is only as good as its weakest input. The decision page shows which one that is.

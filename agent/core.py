@@ -124,8 +124,7 @@ def run(frame: pd.DataFrame, cap: float = 0.4, seed: int = 0) -> dict:
     worth = values(prob, order_value)
     customers = test.drop(columns=["action", "bought"]).assign(
         action=actions["action"], value_none=worth[:, 0], value_reminder=worth[:, 1], value_discount=worth[:, 2])
-    return {"table": table, "actions": actions, "customers": customers, "facts": facts, "test": test, "policies": policies,
-            "item": f"Contact plan: {counts['reminder']:,} reminders, {counts['discount']:,} discounts"}
+    return {"table": table, "actions": actions, "customers": customers, "facts": facts, "test": test, "policies": policies}
 
 
 def true_value(result: dict, name: str) -> float:
