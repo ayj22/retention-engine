@@ -2,6 +2,10 @@
 
 **Who should get a reminder, who should get a discount, and who is better left alone?**
 
+**Business problem:** Discounts go to people who would have bought anyway, and reminders go to people who ignore them.
+
+**Method:** **Uplift modelling (next best action)**: it estimates what a reminder or a discount changes for each customer, learned from a randomised past campaign.
+
 A personal project on generated data. It uses no employer's data or code.
 
 ![Customer Retention Engine: the decision page](docs/overview.png)
